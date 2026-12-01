@@ -6,8 +6,7 @@ import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        // Might need your own path here
-        features = {"/Users/lee/Desktop/AMEXTasks/AMEXUITask/src/test/java/FeatureFiles"},
+        features = {"/Users/lee/Desktop/Coding_Practice/AMEXTasks/UITaskAMEX/src/test/java/FeatureFiles"},
         glue = {"StepDefinitions"},
         plugin = {
                 "pretty",

@@ -11,4 +11,3 @@ Feature: Shopping
     Then Fill up with "Lee" "test" "11354" and click continue
     Then Verify the item total price and click finish
     Then Shopping process complete and user suppose to see a Thank you message
-    Then User quit from the browser

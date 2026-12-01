@@ -20,8 +20,7 @@ public class Base {
     public Base(){
         properties = new Properties();
         try {
-            // Might need your own path here
-            FileInputStream fis = new FileInputStream("/Users/lee/Desktop/AMEXTasks/AMEXUITask/src/main/java/Util/config.properties");
+            FileInputStream fis = new FileInputStream("/Users/lee/Desktop/Coding_Practice/AMEXTasks/UITaskAMEX/src/main/java/Util/config.properties");
             properties.load(fis);
         } catch (IOException e) {
             e.printStackTrace();

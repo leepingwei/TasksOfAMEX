@@ -6,19 +6,33 @@ import Util.LimitedBrowserException;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.events.EventFiringWebDriver;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Driver {
 
     private static WebDriver driver;
+
+    private static ChromeOptions getChromeOptions() {
+        ChromeOptions options = new ChromeOptions();
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
+        options.setExperimentalOption("prefs", prefs);
+        return options;
+    }
 
     public static WebDriver getDriver(){
         if (driver == null){
             String browserName = Base.properties.getProperty("browser");
             if(browserName.equalsIgnoreCase("chrome")){
                 WebDriverManager.chromedriver().setup();
-                driver = new ChromeDriver();
+                driver = new ChromeDriver(getChromeOptions());
             }else if (browserName.equalsIgnoreCase("firefox")){
                 WebDriverManager.firefoxdriver().setup();
                 driver = new FirefoxDriver();

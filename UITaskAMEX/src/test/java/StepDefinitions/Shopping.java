@@ -2,6 +2,7 @@ package StepDefinitions;
 
 import Driver.Driver;
 import POM.*;
+import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -64,7 +65,9 @@ public class Shopping extends Base {
         List<WebElement> priceTags = shoppingCartPage.getCartItemPriceTags();
         minNumber = tempNum[minIndex(tempNum)];
         for(WebElement element: priceTags){
-            Assert.assertTrue(minNumber == numOnly(element.getText()));
+            Assert.assertEquals(
+                    numOnly(element.getText()), minNumber, "Cart item price"
+            );
         }
     }
     @Then("User click continue shopping")
@@ -92,8 +95,8 @@ public class Shopping extends Base {
     public void shopping_process_complete_and_user_suppose_to_see_a_thank_you_message() {
         checkoutCompletePage.chooseAnElementAndVerifyText("ThankYouMessage", "thank you");
     }
-    @Then("User quit from the browser")
-    public void user_quit_from_the_browser() {
+    @After
+    public void tearDown() {
         Driver.quitDriver();
     }
 }
